@@ -1,16 +1,191 @@
-### Login mit Email
-POST http://localhost:8080/auth/login
-Content-Type: application/json
+###
+GET http://localhost:8080/cars
 
-{"email": "schaer_simon@gmx.ch",
-  "password": "deinPasswort"
-}
+<> 2026-06-03T092202.200.json
 
-### Oder mit Username
-POST http://localhost:8080/auth/login
+###
+POST http://localhost:8080/api/media/{{mediaId}}/like
+Content-Type: application/x-www-form-urlencoded
+ ### Login als admin {
+ #  "username": "admin", //gleiche für coach
+ #  "password": "pizza"
+ #}
+###
+GET http://localhost:8080/api/media/{{mediaId}}/likes/stats
+
+###
+PUT http://localhost:8080/api/media/{{id}}/publish
+Content-Type: application/x-www-form-urlencoded
+
+###
+PUT http://localhost:8080/api/media/{{id}}/publis
+Content-Type: application/x-www-form-urlencodedh
+
+###  Rest MIT COPILOT GENERIRT SELBSER OHNE AUF BRUNO GETESTET
+##  Siehe BRUNO HTTP REQUEST.yaml dort aber nicht übersichtlich
+
+
+### ============================================
+### AUTHENTIFIZIERUNG - Bearer Tokens abrufen
+### ============================================
+
+### Login als Admin
+POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
 {
-  "username": "deinUsername",
-  "password": "deinPasswort"
+  "username": "admin",
+  "password": "pizza"
 }
+
+> {%
+  client.global.set("adminToken", response.body.token);
+%}
+
+### Login als Coach
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "coach",
+  "password": "pizza"
+}
+
+> {%
+  client.global.set("coachToken", response.body.token);
+%}
+
+### Login als normaler User
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "pizza"
+}
+
+> {%
+  client.global.set("userToken", response.body.token);
+%}
+
+### ============================================
+### LIKE-FUNKTIONALITÄT
+### ============================================
+
+### Like hinzufügen - Admin
+POST http://localhost:8080/api/media/1/like
+Authorization: Bearer {{adminToken}}
+
+### Like entfernen - Admin (zweites Mal toggleLike aufrufen)
+POST http://localhost:8080/api/media/1/like
+Authorization: Bearer {{adminToken}}
+
+### Like hinzufügen - Coach
+POST http://localhost:8080/api/media/1/like
+Authorization: Bearer {{coachToken}}
+
+### Like hinzufügen - User
+POST http://localhost:8080/api/media/1/like
+Authorization: Bearer {{userToken}}
+
+### Like ohne Authentifizierung (sollte 401 sein)
+POST http://localhost:8080/api/media/1/like
+
+### ============================================
+### LIKE-STATISTIKEN
+### ============================================
+
+### Statistiken abrufen - Admin
+GET http://localhost:8080/api/media/1/likes/stats
+Authorization: Bearer {{adminToken}}
+
+### Statistiken abrufen - Coach
+GET http://localhost:8080/api/media/1/likes/stats
+Authorization: Bearer {{coachToken}}
+
+### Statistiken abrufen - User
+GET http://localhost:8080/api/media/1/likes/stats
+Authorization: Bearer {{userToken}}
+
+### Statistiken ohne Authentifizierung (sollte 401 sein)
+GET http://localhost:8080/api/media/1/likes/stats
+
+### ============================================
+### PUBLISH-FUNKTIONALITÄT
+### ============================================
+
+### Owner publiziert sein Medium (Admin)
+PUT http://localhost:8080/api/media/1/publish
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+### Coach versucht fremdes Medium zu publizieren (sollte 403 sein)
+PUT http://localhost:8080/api/media/1/publish
+Authorization: Bearer {{coachToken}}
+Content-Type: application/json
+
+### User versucht zu publizieren (sollte 403 sein)
+PUT http://localhost:8080/api/media/1/publish
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+### Publish ohne Authentifizierung (sollte 401 sein)
+PUT http://localhost:8080/api/media/1/publish
+Content-Type: application/json
+
+### Bereits publiziertes Medium nochmal publizieren (sollte 400 sein)
+PUT http://localhost:8080/api/media/1/publish
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+### ============================================
+### ZUGRIFF AUF MEDIEN - GET /api/media/{id}
+### ============================================
+
+### Owner sieht sein Entwurf-Medium
+GET http://localhost:8080/api/media/2
+Authorization: Bearer {{adminToken}}
+
+### Coach sieht Entwurf-Medium (darf sehen als ROLE_COACH)
+GET http://localhost:8080/api/media/2
+Authorization: Bearer {{coachToken}}
+
+### Fremder User sieht Entwurf-Medium (sollte 403 sein)
+GET http://localhost:8080/api/media/2
+Authorization: Bearer {{userToken}}
+
+### Alle sehen publiziertes Medium
+GET http://localhost:8080/api/media/1
+Authorization: Bearer {{userToken}}
+
+### Zugriff ohne Authentifizierung (sollte 401 sein)
+GET http://localhost:8080/api/media/1
+
+### ============================================
+### FEHLERBEHANDLUNG UND EDGE-CASES
+### ============================================
+
+### Like auf nicht existierendes Medium (sollte 404 sein)
+POST http://localhost:8080/api/media/9999/like
+Authorization: Bearer {{adminToken}}
+
+### Statistiken für nicht existierendes Medium (sollte 404 sein)
+GET http://localhost:8080/api/media/9999/likes/stats
+Authorization: Bearer {{adminToken}}
+
+### Publish auf nicht existierendes Medium (sollte 404 sein)
+PUT http://localhost:8080/api/media/9999/publish
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+### Mehrfaches Like desselben Users (idempotent - sollte Like entfernen)
+POST http://localhost:8080/api/media/3/like
+Authorization: Bearer {{adminToken}}
+
+### Zweites Like auf Medium 3 (entfernt Like)
+POST http://localhost:8080/api/media/3/like
+Authorization: Bearer {{adminToken}}
+
+### Statistiken nach Like-Entfernung prüfen
+GET http://localhost:8080/api/media/3/likes/stats
+Authorization: Bearer {{adminToken}}

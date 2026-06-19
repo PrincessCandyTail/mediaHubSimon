@@ -28,3 +28,10 @@ VALUES (1, 1),
        (1, 3),
        (2, 2),
        (2, 3);
+
+/* MIT COPILOT Genertiert*/
+INSERT INTO user_profile (id, firstname, lastname, profile_status)
+VALUES (4, 'Coach', 'System', 'ACTIVE');
+
+INSERT INTO account (id, firstname, lastname, username, password_hash, email, role, profile_id)
+VALUES (4, 'Coach', 'System', 'coach', '$2y$05$1zMf9eQgDCWqewuTi0J6ze325QbprMBdmvROTwJ8dXqseRJy6hKwu', 'coach@media.de', 'ROLE_COACH', 4);

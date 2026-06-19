@@ -71,3 +71,5 @@ CREATE TABLE likes (
 
 CREATE INDEX IF NOT EXISTS idx_likes_media_id ON likes(media_id);
 CREATE INDEX IF NOT EXISTS idx_likes_account_id ON likes(account_id);
+
+ALTER TABLE media ADD COLUMN status VARCHAR(50) NOT NULL DEFAULT 'ENTWURF';

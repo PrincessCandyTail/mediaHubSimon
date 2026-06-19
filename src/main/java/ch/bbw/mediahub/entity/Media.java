@@ -20,12 +20,18 @@ public class Media {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String media;
 
     @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "group_id")
     private Group group;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private MediaStatus status = MediaStatus.ENTWURF;
+
 
     @OneToMany(mappedBy = "media", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Like> likes = new ArrayList<>();
