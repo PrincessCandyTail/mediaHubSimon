@@ -1,0 +1,16 @@
+### Login mit Email
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{"email": "schaer_simon@gmx.ch",
+  "password": "deinPasswort"
+}
+
+### Oder mit Username
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "deinUsername",
+  "password": "deinPasswort"
+}
