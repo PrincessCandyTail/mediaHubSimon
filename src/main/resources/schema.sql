@@ -55,3 +55,19 @@ CREATE TABLE members_groups (
                                     FOREIGN KEY (member_id)
                                         REFERENCES account(id)
 );
+CREATE TABLE likes (
+                       id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                       media_id BIGINT NOT NULL,
+                       account_id BIGINT NOT NULL,
+                       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                       CONSTRAINT fk_likes_media
+                           FOREIGN KEY (media_id)
+                               REFERENCES media(id) ON DELETE CASCADE,
+                       CONSTRAINT fk_likes_account
+                           FOREIGN KEY (account_id)
+                               REFERENCES account(id) ON DELETE CASCADE,
+                       CONSTRAINT uk_likes_media_account UNIQUE (media_id, account_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_likes_media_id ON likes(media_id);
+CREATE INDEX IF NOT EXISTS idx_likes_account_id ON likes(account_id);
