@@ -28,8 +28,7 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                .csrf(csrf -> csrf.disable())
+        http.csrf(csrf -> csrf.disable())
                 .headers(headers -> headers.frameOptions(frame -> frame.disable()))
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
@@ -37,9 +36,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/auth/register/**").permitAll()
-                        .requestMatchers("/api/me/profile/**").hasRole("USER")
+                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").hasRole("DEVELOPER")
                         .requestMatchers("/api/me/profile/**").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(
@@ -73,4 +71,3 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 }
-

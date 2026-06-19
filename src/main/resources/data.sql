@@ -35,3 +35,10 @@ VALUES (4, 'Coach', 'System', 'ACTIVE');
 
 INSERT INTO account (id, firstname, lastname, username, password_hash, email, role, profile_id)
 VALUES (4, 'Coach', 'System', 'coach', '$2y$05$1zMf9eQgDCWqewuTi0J6ze325QbprMBdmvROTwJ8dXqseRJy6hKwu', 'coach@media.de', 'ROLE_COACH', 4);
+
+-- DEVELOPER Benutzer hinzufügen /* MIT COPILOT Genertiert*/
+INSERT INTO user_profile (id, firstname, lastname, address, profile_status)
+VALUES (5, 'Developer', 'System', 'API Lane 1', 'ACTIVE');
+
+INSERT INTO account (id, firstname, lastname, username, password_hash, email, role, profile_id)
+VALUES (5, 'Developer', 'System', 'developer', '$2a$10$SlVZcQ7l24U5VZLfHd6xMuXJ8lMjlQzYJU6FG5H8Jk3P5L9mQqWlS', 'developer@mediahub.ch', 'ROLE_DEVELOPER', 5);

@@ -21,8 +21,12 @@ Content-Type: application/x-www-form-urlencoded
 PUT http://localhost:8080/api/media/{{id}}/publis
 Content-Type: application/x-www-form-urlencodedh
 
-###  Rest MIT COPILOT GENERIRT SELBSER OHNE AUF BRUNO GETESTET
-##  Siehe BRUNO HTTP REQUEST.yaml dort aber nicht übersichtlich
+#  Rest MIT COPILOT GENERIRT SELBSER OHNE AUF BRUNO GETESTET
+#  Siehe BRUNO HTTP REQUEST.yaml dort aber nicht übersichtlich
+
+
+
+
 
 
 ### ============================================
@@ -189,3 +193,47 @@ Authorization: Bearer {{adminToken}}
 ### Statistiken nach Like-Entfernung prüfen
 GET http://localhost:8080/api/media/3/likes/stats
 Authorization: Bearer {{adminToken}}
+
+### 1. Login als DEVELOPER (sollte erfolgreich sein)
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "developer",
+  "password": "pizza"
+}
+
+### 2. Login als USER (sollte erfolgreich sein)
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "anna",
+  "password": "pizza"
+}
+
+### 3. Swagger-UI Zugriff MIT DEVELOPER-Token (sollte 200 sein)
+GET http://localhost:8080/swagger-ui/index.html
+Authorization: Bearer YOUR_DEVELOPER_TOKEN_HERE
+
+### 4. Swagger-UI Zugriff OHNE Token (sollte 302 redirect sein)
+GET http://localhost:8080/swagger-ui/index.html
+
+### 5. API-Docs Zugriff MIT DEVELOPER-Token (sollte 200 sein)
+GET http://localhost:8080/v3/api-docs
+Authorization: Bearer YOUR_DEVELOPER_TOKEN_HERE
+
+### 6. API-Docs Zugriff MIT USER-Token (sollte 403 Forbidden sein)
+GET http://localhost:8080/v3/api-docs
+Authorization: Bearer YOUR_USER_TOKEN_HERE
+
+### 7. API-Docs Zugriff OHNE Token (sollte 302 redirect sein)
+GET http://localhost:8080/v3/api-docs
+
+### 8. Profil-Zugriff MIT USER-Token (sollte 200 sein)
+GET http://localhost:8080/api/me/profile
+Authorization: Bearer YOUR_USER_TOKEN_HERE
+
+### 9. Profil-Zugriff MIT DEVELOPER-Token (sollte 200 sein)
+GET http://localhost:8080/api/me/profile
+Authorization: Bearer YOUR_DEVELOPER_TOKEN_HERE
