@@ -1,0 +1,192 @@
+opencollection: 1.0.0
+info:
+  name: neueük
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+items:
+  - info:
+      name: confirmRegistration
+      type: http
+      seq: 4
+    http:
+      method: GET
+      url: http://localhost:8080/auth/register/confirm/307121c5-b543-4601-8b58-90d8233d2cab
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: getProfile
+      type: http
+      seq: 5
+    http:
+      method: GET
+      url: http://localhost:8080/api/me/profile
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: login
+      type: http
+      seq: 1
+    http:
+      method: POST
+      url: http://localhost:8080/auth/login
+      body:
+        type: json
+        data: |-
+          {
+            "username": "r@r.ch",
+            "passwordHash": "remo"
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: protected
+      type: http
+      seq: 2
+    http:
+      method: GET
+      url: http://localhost:8080/auth/protected
+      headers:
+        - name: Authorization
+          value: 3ece75f2-408d-4010-b928-aa1dceb0bcc3
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: register
+      type: http
+      seq: 3
+    http:
+      method: POST
+      url: http://localhost:8080/auth/register
+      body:
+        type: json
+        data: |-
+          {
+            "firstName": "Remo",
+            "lastName": "Scherrer",
+            "email": "r@r.ch",
+            "password": "remo"
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: updateProfile
+      type: http
+      seq: 6
+    http:
+      method: GET
+      url: http://localhost:8080/api/me/profile
+      auth:
+        type: bearer
+        token: eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzZWN1cml0eWRlbW8iLCJzdWIiOiJhbm5hIiwicm9sZXMiOlsiUk9MRV9VU0VSIiwiRkFDVE9SX1BBU1NXT1JEIl0sImlhdCI6MTc4MTc3MjUzNiwiZXhwIjoxNzgxNzc2MTM2fQ.2OMmYv9lCWKBrnZW5GNEnAZcCEqYDXBr1ZPOoH7Eomg9-SWfGB0gIefs1x-ncpkivPeqkfln9Ewk905JtVed8g
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: getStats
+      type: http
+      seq: 13
+    http:
+      method: GET
+      url: http://localhost:8080/api/media/1/likes/stats
+      auth:
+        type: bearer
+        token: eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzZWN1cml0eWRlbW8iLCJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfVVNFUiIsIkZBQ1RPUl9QQVNTV09SRCJdLCJpYXQiOjE3ODE4NzA5MDEsImV4cCI6MTc4MTg3NDUwMX0.uYUoavJBk3TtF9evgzTgyxzpRYNpoG-EWsJU4tCYTXpEPXkGMfJ1Bj52RaTMvi1uzeibsHuuJxD3UACdyhU6lQ
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: likeIt!
+      type: http
+      seq: 10
+    http:
+      method: POST
+      url: http://localhost:8080/api/media/1/like
+      auth:
+        type: bearer
+        token: eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzZWN1cml0eWRlbW8iLCJzdWIiOiIzckByLmNoIiwicm9sZXMiOlsiUk9MRV9VU0VSIiwiRkFDVE9SX1BBU1NXT1JEIl0sImlhdCI6MTc4MTg3MDc0MywiZXhwIjoxNzgxODc0MzQzfQ.cTjLZHkWnAFvXubSJC75qv_Wcf_qZxlahhPuWrKZIgJt0Q9XjGpsfANbZFvBhR2PJgK5i9wfwsWqKapueR7D7Q
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: Admin Login
+      type: http
+      seq: 16
+    http:
+      method: GET
+      url: http://localhost:8080/api/media/1
+      auth:
+        type: bearer
+        token: eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJzZWN1cml0eWRlbW8iLCJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIlJPTEVfVVNFUiIsIkZBQ1RPUl9QQVNTV09SRCJdLCJpYXQiOjE3ODE4NzI3NTIsImV4cCI6MTc4MTg3NjM1Mn0.O4LC7uWl2sdAmuj4kPMlv-aVGHtv7de6EhLJnMOjLk0TKxYwvRC4-ESs8LSJpW8CO3ePCsxMGT3mdxGs6bD71g
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: Publiziert
+      type: http
+      seq: 18
+    http:
+      method: PUT
+      url: http://localhost:8080/api/media/1/publish
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+  - info:
+      name: Coach Login
+      type: http
+      seq: 20
+    http:
+      method: GET
+      url: http://localhost:8080/api/media/1
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-06-19T13:08:18.336Z'
+    exportedUsing: Bruno
